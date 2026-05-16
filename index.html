@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santa Clara de Asís · Mapa Conceptual</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF8F0;
+    --parchment: #F5EDD8;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --purple-dark: #3B1F5E;
+    --purple-mid: #7F77DD;
+    --purple-light: #EEEDFE;
+    --purple-text: #26215C;
+    --green-dark: #085041;
+    --green-mid: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-text: #04342C;
+    --amber-dark: #633806;
+    --amber-mid: #EF9F27;
+    --amber-light: #FAEEDA;
+    --amber-text: #412402;
+    --blue-dark: #0C447C;
+    --blue-mid: #378ADD;
+    --blue-light: #E6F1FB;
+    --blue-text: #042C53;
+    --red-dark: #791F1F;
+    --red-mid: #E24B4A;
+    --red-light: #FCEBEB;
+    --red-text: #501313;
+    --gray: #2C2C2A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--parchment);
+    font-family: 'Crimson Text', Georgia, serif;
+    color: var(--gray);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--purple-dark);
+    padding: 48px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.04) 40px,
+      rgba(201,168,76,0.04) 41px
+    );
+  }
+  .header-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .header-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.06em;
+    position: relative;
+  }
+  .header-title span { color: var(--gold); }
+  .header-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 14px auto;
+    position: relative;
+  }
+  .header-divider::before,
+  .header-divider::after {
+    content: '';
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .header-divider-diamond {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+  .header-subtitle {
+    font-style: italic;
+    font-size: 16px;
+    color: #C9B8D8;
+    position: relative;
+  }
+  .header-quote {
+    font-style: italic;
+    font-size: 14px;
+    color: rgba(253,248,240,0.65);
+    max-width: 620px;
+    margin: 16px auto 0;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  /* ── CENTER NODE ── */
+  .center-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 32px 0 8px;
+  }
+  .center-node {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--purple-dark);
+    border: 4px solid var(--gold);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 0 8px rgba(59,31,94,0.12), 0 0 0 16px rgba(201,168,76,0.07);
+  }
+  .center-node::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201,168,76,0.35);
+  }
+  .cn-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .cn-sub {
+    font-size: 10px;
+    color: var(--gold);
+    margin-top: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 860px; margin: 0 auto; padding: 0 16px 48px; }
+
+  .aspects { display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; }
+
+  /* ── ASPECT CARD ── */
+  .card {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    animation: fadeUp 0.5s ease both;
+  }
+  .card:nth-child(1) { animation-delay: 0.05s; border-color: var(--purple-mid); }
+  .card:nth-child(2) { animation-delay: 0.10s; border-color: var(--green-mid); }
+  .card:nth-child(3) { animation-delay: 0.15s; border-color: var(--amber-mid); }
+  .card:nth-child(4) { animation-delay: 0.20s; border-color: var(--blue-mid); }
+  .card:nth-child(5) { animation-delay: 0.25s; border-color: var(--red-mid); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card-num {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif; font-size: 17px; font-weight: 700;
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.25);
+  }
+  .card-htexts { flex: 1; }
+  .card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 15px; font-weight: 600;
+    line-height: 1.25;
+  }
+  .card-subtitle {
+    font-style: italic; font-size: 12px;
+    margin-top: 2px; opacity: 0.8;
+  }
+  .card-toggle {
+    font-size: 18px; opacity: 0.6;
+    transition: transform 0.3s;
+  }
+  .card.open .card-toggle { transform: rotate(180deg); }
+
+  .card-body {
+    padding: 14px 20px 18px;
+    display: none;
+  }
+  .card.open .card-body { display: block; }
+
+  /* chips */
+  .chips-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+  }
+  .chip {
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* points */
+  .points { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+  .point {
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .point-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    margin-top: 6px; flex-shrink: 0;
+  }
+  .point-text {
+    font-size: 15px; line-height: 1.65;
+    color: #2C2C2A;
+  }
+  .point-text em { font-style: italic; }
+  .point-text strong { font-weight: 600; }
+
+  /* bula quote */
+  .bula-quote {
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.65;
+    text-align: center;
+    border-left: 3px solid transparent;
+    margin-top: 4px;
+  }
+
+  /* ── COLOR THEMES ── */
+  /* Purple I */
+  .t-purple .card-header { background: var(--purple-dark); }
+  .t-purple .card-title  { color: #EEEDFE; }
+  .t-purple .card-subtitle { color: #AFA9EC; }
+  .t-purple .card-num    { background: var(--purple-mid); color: var(--purple-light); }
+  .t-purple .card-body   { background: #F9F8FF; }
+  .t-purple .chip        { background: #CECBF6; color: var(--purple-text); }
+  .t-purple .point-dot   { background: var(--purple-mid); }
+  .t-purple .bula-quote  { background: var(--purple-light); color: var(--purple-text); border-color: var(--purple-mid); }
+
+  /* Green II */
+  .t-green .card-header  { background: var(--green-dark); }
+  .t-green .card-title   { color: #E1F5EE; }
+  .t-green .card-subtitle { color: #9FE1CB; }
+  .t-green .card-num     { background: var(--green-mid); color: var(--green-light); }
+  .t-green .card-body    { background: #F4FCF8; }
+  .t-green .chip         { background: #9FE1CB; color: var(--green-text); }
+  .t-green .point-dot    { background: var(--green-mid); }
+  .t-green .bula-quote   { background: var(--green-light); color: var(--green-text); border-color: var(--green-mid); }
+
+  /* Amber III */
+  .t-amber .card-header  { background: var(--amber-dark); }
+  .t-amber .card-title   { color: #FAEEDA; }
+  .t-amber .card-subtitle { color: #FAC775; }
+  .t-amber .card-num     { background: var(--amber-mid); color: var(--amber-dark); }
+  .t-amber .card-body    { background: #FFFCF4; }
+  .t-amber .chip         { background: #FAC775; color: var(--amber-text); }
+  .t-amber .point-dot    { background: var(--amber-mid); }
+  .t-amber .bula-quote   { background: var(--amber-light); color: var(--amber-text); border-color: var(--amber-mid); }
+
+  /* Blue IV */
+  .t-blue .card-header   { background: var(--blue-dark); }
+  .t-blue .card-title    { color: #E6F1FB; }
+  .t-blue .card-subtitle { color: #85B7EB; }
+  .t-blue .card-num      { background: var(--blue-mid); color: var(--blue-light); }
+  .t-blue .card-body     { background: #F4F9FF; }
+  .t-blue .chip          { background: #85B7EB; color: var(--blue-text); }
+  .t-blue .point-dot     { background: var(--blue-mid); }
+  .t-blue .bula-quote    { background: var(--blue-light); color: var(--blue-text); border-color: var(--blue-mid); }
+
+  /* Red V */
+  .t-red .card-header    { background: var(--red-dark); }
+  .t-red .card-title     { color: #FCEBEB; }
+  .t-red .card-subtitle  { color: #F09595; }
+  .t-red .card-num       { background: var(--red-mid); color: var(--red-light); }
+  .t-red .card-body      { background: #FFF6F6; }
+  .t-red .chip           { background: #F7C1C1; color: var(--red-text); }
+  .t-red .point-dot      { background: var(--red-mid); }
+  .t-red .bula-quote     { background: var(--red-light); color: var(--red-text); border-color: var(--red-mid); }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--purple-dark);
+    text-align: center;
+    padding: 20px 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .site-footer p { margin-bottom: 4px; }
+  .site-footer span {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #C9B8D8;
+    letter-spacing: 0;
+  }
+
+  /* ── PRINT BUTTON ── */
+  .print-btn {
+    display: block;
+    margin: 24px auto 8px;
+    padding: 11px 28px;
+    background: var(--purple-dark);
+    color: var(--gold);
+    border: 1.5px solid var(--gold);
+    border-radius: 30px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .print-btn:hover { background: var(--gold); color: var(--purple-dark); }
+
+  @media print {
+    .print-btn { display: none; }
+    .card-body { display: block !important; }
+    .card-toggle { display: none; }
+    body { background: white; }
+  }
+  @media (max-width: 600px) {
+    .card-title { font-size: 13px; }
+    .point-text { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-eyebrow">Bula de Canonización &nbsp;·&nbsp; Papa Alejandro IV &nbsp;·&nbsp; Anagni, 1255</div>
+  <h1 class="header-title">Santa <span>Clara</span> de Asís</h1>
+  <div class="header-divider"><div class="header-divider-diamond"></div></div>
+  <p class="header-subtitle">Mapa conceptual de sus cinco aspectos sobresalientes</p>
+  <p class="header-quote">"Clara, preclara en claros méritos, brilla clara en el cielo con claridad de insigne gloria,<br>y con esplendor y sublimes milagros en la tierra."</p>
+</header>
+
+<div class="page">
+
+  <div class="center-wrap">
+    <div class="center-node">
+      <div class="cn-title">SANTA<br>CLARA</div>
+      <div class="cn-sub">† 1253 · Asís</div>
+    </div>
+  </div>
+
+  <button class="print-btn" onclick="expandAll()">&#10010; Expandir todo / Imprimir</button>
+
+  <div class="aspects">
+
+    <!-- I -->
+    <div class="card t-purple open" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num">I</div>
+        <div class="card-htexts">
+          <div class="card-title">Luminosidad de vida</div>
+          <div class="card-subtitle">Clara fue luz antes, durante y después de su vida</div>
+        </div>
+        <div class="card-toggle">&#9660;</div>
+      </div>
+      <div class="card-body">
+        <div class="chips-row">
+          <span class="chip">Desde niña</span>
+          <span class="chip">En la clausura</span>
+          <span class="chip">Tras la muerte</span>
+          <span class="chip">En el cielo</span>
+        </div>
+        <div class="points">
+          <div class="point"><div class="point-dot"></div><p class="point-text">Su nombre <em>Clara</em> fue señal profética: su madre recibió en oración la promesa de que <em>"nacería una luz tan grande que iluminaría todo el universo."</em></p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">Desde niña se dedicó a obras de caridad y piedad, y su fama se extendió <em>"agradable y digna de elogio entre vecinos y extraños,"</em> antes de conocer a San Francisco.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">La clausura no apagó su luz, la multiplicó paradójicamente: <em>"moraba oculta, más su conducta era notoria; callaba, mas su fama era un clamor; se recataba en su celda, mientras su nombre se pronunciaba en las ciudades."</em></p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">La Bula la describe como <em>"lámpara tan inflamada y reluciente"</em> que no podía quedar oculta sin iluminar la casa del Señor, ni como un vaso de esencias sin llenar de fragancia el edificio de la Iglesia.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">Fue <em>"claro espejo de conducta"</em> para toda la Iglesia: viviendo encerrada en San Damián, su vida irradió a ciudades y regiones de cerca y de lejos, como reconoce el propio Papa Alejandro IV.</p></div>
+        </div>
+        <div class="bula-quote">"Fue clara en la tierra, y en el cielo inmensa claridad. ¡Oh admirable y dichosa claridad de Clara!"</div>
+      </div>
+    </div>
+
+    <!-- II -->
+    <div class="card t-green open" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num">II</div>
+        <div class="card-htexts">
+          <div class="card-title">Amor radical a la pobreza</div>
+          <div class="card-subtitle">El carisma más original de Santa Clara</div>
+        </div>
+        <div class="card-toggle">&#9660;</div>
+      </div>
+      <div class="card-body">
+        <div class="chips-row">
+          <span class="chip">Privilegio de Pobreza</span>
+          <span class="chip">Sin propiedades</span>
+          <span class="chip">Resistió al Papa</span>
+          <span class="chip">Abrazada a Cristo pobre</span>
+        </div>
+        <div class="points">
+          <div class="point"><div class="point-dot"></div><p class="point-text">Al convertirse, <strong>enajenó todos sus bienes y los repartió entre los pobres,</strong> para emplear en limosna, por amor de Dios, todas sus pertenencias, sin reservar nada para sí.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">Obtuvo del Papa Inocencio III el célebre <strong>Privilegio de Pobreza</strong>: el único derecho que pidió fue el de no tener derecho a nada. Fue el primer documento de ese tipo concedido a una mujer en la historia de la Iglesia.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">El Papa <strong>Gregorio IX</strong> quiso dotar al monasterio de posesiones suficientes para el sustento de las hermanas. Clara lo rechazó con firmeza absoluta, prefiriendo la incertidumbre de la providencia a la seguridad de las rentas.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text"><em>"Jamás nadie, de ningún modo, pudo convencerla."</em> La pobreza fue para ella una esposa amada: la amó <em>"cada día con más ardor y jamás se separó de su estrecho y gozoso abrazo."</em></p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">La Bula la llama <em>"primicia de los pobres, guía de los humildes"</em>: fue la primera en hacer de la pobreza material absoluta, sin red de seguridad, una forma de vida consagrada para mujeres religiosas.</p></div>
+        </div>
+        <div class="bula-quote">"Plantó y cultivó en el campo de la fe la viña de la pobreza, donde se recogen frutos pingües y abundantes de salvación."</div>
+      </div>
+    </div>
+
+    <!-- III -->
+    <div class="card t-amber open" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num">III</div>
+        <div class="card-htexts">
+          <div class="card-title">Austeridad y mortificación</div>
+          <div class="card-subtitle">El cuerpo al servicio del alma y de Cristo</div>
+        </div>
+        <div class="card-toggle">&#9660;</div>
+      </div>
+      <div class="card-body">
+        <div class="chips-row">
+          <span class="chip">Ayuno riguroso</span>
+          <span class="chip">Lecho de penitencia</span>
+          <span class="chip">Cilicio</span>
+          <span class="chip">Trabajo manual</span>
+          <span class="chip">Vigilias nocturnas</span>
+        </div>
+        <div class="points">
+          <div class="point"><div class="point-dot"></div><p class="point-text"><strong>Ayuno total tres días a la semana</strong> —lunes, miércoles y viernes— sin probar alimento alguno. Los demás días comía tan poco que sus hermanas <em>"se admiraban de que pudiera subsistir con un rigor tan excesivo."</em></p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">Dormía en el <strong>suelo desnudo</strong> o sobre sarmientos secos, con un duro leño por almohada, rechazando toda comodidad corporal en unión con la pobreza de Cristo en el pesebre y en la cruz.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">Ceñía su carne con un <strong>áspero cilicio</strong> tejido de cordelillos de crines de caballo, signo exterior de su unión interior con la Pasión de Cristo, que era el centro de su espiritualidad.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">Aun postrada por largas enfermedades que no le permitían levantarse sola, se hacía incorporar por las hermanas para <strong>trabajar con sus manos</strong> fabricando corporales para los altares de las iglesias del valle y los montes de Asís.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">Dedicaba primordialmente a la oración y las <strong>vigilias</strong> las horas del día y de la noche. Su cuerpo mortificado no era un fin en sí mismo, sino el instrumento de un espíritu completamente libre para amar a Dios.</p></div>
+        </div>
+        <div class="bula-quote">"Estaba con el cuerpo en la tierra, mas con el alma moraba en el cielo. Vaso de humildad, joyero de castidad, ardor de caridad."</div>
+      </div>
+    </div>
+
+    <!-- IV -->
+    <div class="card t-blue open" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num">IV</div>
+        <div class="card-htexts">
+          <div class="card-title">Prudencia en el gobierno</div>
+          <div class="card-subtitle">Madre, abadesa y maestra de su comunidad</div>
+        </div>
+        <div class="card-toggle">&#9660;</div>
+      </div>
+      <div class="card-body">
+        <div class="chips-row">
+          <span class="chip">Discernimiento</span>
+          <span class="chip">Servicio humilde</span>
+          <span class="chip">Corrección fraterna</span>
+          <span class="chip">Comunión de vida</span>
+          <span class="chip">Espejo de vida</span>
+        </div>
+        <div class="points">
+          <div class="point"><div class="point-dot"></div><p class="point-text">Aceptó el gobierno del monasterio <strong>cediendo a las insistencias de San Francisco</strong>, no por ambición ni por voluntad propia, sino por pura obediencia y amor a la comunidad que se le encomendaba.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">La Bula traza un retrato admirable de su estilo de gobierno: <em>"vigilante en el deber, hacendosa en sus oficios, cauta en el exhortar, amorosa al amonestar, moderada en el corregir, con mesura en el mando, admirablemente compasiva, discreta en sus silencios, sensata en el hablar."</em></p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text"><em>"Prefería servir antes que mandar, y honrar a las demás, antes que ser honrada."</em> Gobernó desde el servicio, no desde el poder. Su autoridad nacía del amor, no de la imposición.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">Su vida era para las hermanas <em>"libro de vida"</em> y <em>"espejo"</em> donde aprendían el camino de la perfección evangélica. No era solo superiora: era madre, modelo y compañera de camino.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text">Su ejemplo atrajo a su propia familia: su <strong>madre Hortelana</strong> y su hermana <strong>Inés</strong> profesaron en San Damián siguiendo sus pasos. La Bula llama a Hortelana <em>"hábil hortelana que produjo tal planta en el huerto del Señor."</em></p></div>
+        </div>
+        <div class="bula-quote">"En este libro de vida aprendieron su regla de conducta; en este espejo de vida se miraron, para conocer el sendero de la vida."</div>
+      </div>
+    </div>
+
+    <!-- V -->
+    <div class="card t-red open" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num">V</div>
+        <div class="card-htexts">
+          <div class="card-title">El poder de los milagros</div>
+          <div class="card-subtitle">Prueba de su santidad ante la Iglesia y el mundo</div>
+        </div>
+        <div class="card-toggle">&#9660;</div>
+      </div>
+      <div class="card-body">
+        <div class="chips-row">
+          <span class="chip">En vida</span>
+          <span class="chip">Tras la muerte</span>
+          <span class="chip">En su sepulcro</span>
+          <span class="chip">Multiplicación</span>
+          <span class="chip">Visión en la agonía</span>
+        </div>
+        <div class="points">
+          <div class="point"><div class="point-dot"></div><p class="point-text"><strong>Curaciones de hermanas:</strong> devolvió la voz a una hermana que la había perdido por mucho tiempo, abrió el oído de otra completamente sorda, y curó fiebres, hidropesía y fístulas con solo <em>la señal de la cruz.</em></p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text"><strong>El aceite multiplicado:</strong> mandó lavar una pequeña vasija vacía y dejarla en la puerta para que el fraile limosnero la llevara a pedir. Cuando el fraile fue a tomarla, <em>la encontró completamente llena de aceite,</em> concedido por gracia de la caridad divina.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text"><strong>El pan multiplicado:</strong> con solo medio pan para toda la comunidad reunida a la mesa, mandó partirlo y repartirlo. Entre las manos de quien lo desmenuzaba se multiplicó hasta <em>cincuenta porciones abundantes</em> para todas las hermanas.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text"><strong>Milagros post mortem:</strong> ante su sepulcro, ciegos recobraron la vista y regresaron solos sin quien los guiara; piernas contraídas se enderezaron con sonoro chasquido; endemoniados furiosos recuperaron la paz y la razón.</p></div>
+          <div class="point"><div class="point-dot"></div><p class="point-text"><strong>Visión en su agonía:</strong> las hermanas contemplaron cómo entraba en la celda donde yacía Clara <em>"una resplandeciente multitud de vírgenes santas adornadas con espléndidas coronas,"</em> entre las cuales una más majestuosa y bella se acercó a su lecho para consolarla y acompañarla en el tránsito.</p></div>
+        </div>
+        <div class="bula-quote">"Por estos hechos y admirables milagros, esta dichosa virgen difundió luminosa claridad, de modo que se vio cumplida en ella aquella profecía que su madre oyó mientras rezaba, estando encinta de ella."</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>&#10022; Orden de las Hermanas Pobres de Santa Clara &#10022;</p>
+  <span>"Ella fue el primero y seguro fundamento de esta excelsa vida religiosa, la piedra angular de este encumbrado edificio."<br>— Bula de Canonización, 1255</span>
+</footer>
+
+<script>
+  function toggle(card) {
+    card.classList.toggle('open');
+  }
+  function expandAll() {
+    document.querySelectorAll('.card').forEach(c => c.classList.add('open'));
+    setTimeout(() => window.print(), 300);
+  }
+</script>
+
+</body>
+</html>
